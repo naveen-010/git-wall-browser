@@ -13,6 +13,7 @@ const repoUrlInput = document.getElementById("repo-url");
 const statusEl = document.getElementById("status");
 const folderTreeEl = document.getElementById("folder-tree");
 const gridEl = document.getElementById("grid");
+const emptyStateEl = document.getElementById("empty-state");
 const viewer = document.getElementById("viewer");
 const viewerImage = document.getElementById("viewer-image");
 const viewerOpen = document.getElementById("viewer-open");
@@ -57,10 +58,12 @@ form.addEventListener("submit", async (event) => {
 
     renderFolderTree();
     renderGrid();
+    setLoadedState(true);
     setStatus(
       `Loaded ${images.length} wallpapers from ${parsed.owner}/${parsed.repo} @ ${resolved.ref}`,
     );
   } catch (error) {
+    setLoadedState(false);
     setStatus(error.message);
   }
 });
@@ -71,6 +74,12 @@ viewer.addEventListener("click", (event) => {
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && viewer.open) viewer.close();
+});
+emptyStateEl.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-sample-url]");
+  if (!button) return;
+  repoUrlInput.value = button.dataset.sampleUrl;
+  form.requestSubmit();
 });
 
 function parseGitHubUrl(rawInput) {
@@ -317,10 +326,15 @@ function clearResults() {
   state.folders = [];
   state.imagesByFolder = new Map();
   state.selectedFolder = "";
+  setLoadedState(false);
 }
 
 function setStatus(text) {
   statusEl.textContent = text;
+}
+
+function setLoadedState(isLoaded) {
+  document.body.classList.toggle("has-data", isLoaded);
 }
 
 function splitPath(pathname) {

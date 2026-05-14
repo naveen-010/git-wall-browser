@@ -7,6 +7,9 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+
     <header class="topbar">
       <h1>Git Wall Browser</h1>
       <form id="repo-form" autocomplete="off">
@@ -27,6 +30,29 @@
       </aside>
 
       <section class="content">
+        <section id="empty-state" class="empty-state">
+          <p class="eyebrow">Wallpaper discovery, but faster</p>
+          <h2>Browse GitHub image repos like a modern gallery.</h2>
+          <p class="lead">
+            Paste any public GitHub repository URL, explore folders in one click, preview all
+            wallpapers instantly, and open them in full resolution.
+          </p>
+          <div class="pill-row">
+            <span class="pill">Folder tree navigation</span>
+            <span class="pill">Instant grid previews</span>
+            <span class="pill">High-resolution viewer</span>
+          </div>
+          <div class="sample-wrap">
+            <span class="sample-label">Try an example:</span>
+            <button
+              class="sample-btn"
+              type="button"
+              data-sample-url="https://github.com/wallpapers-org/wallpapers"
+            >
+              wallpapers-org/wallpapers
+            </button>
+          </div>
+        </section>
         <div id="status" class="status">Enter a GitHub URL to start.</div>
         <div id="grid" class="grid"></div>
       </section>
