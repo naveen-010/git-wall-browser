@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Git Wall Browser</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Git Wall Browser</h1>
+      <form id="repo-form" autocomplete="off">
+        <input
+          id="repo-url"
+          type="url"
+          placeholder="https://github.com/owner/repo or .../tree/branch/folder"
+          required
+        />
+        <button type="submit">Load Wallpapers</button>
+      </form>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">Folders</div>
+        <nav id="folder-tree" class="folder-tree"></nav>
+      </aside>
+
+      <section class="content">
+        <div id="status" class="status">Enter a GitHub URL to start.</div>
+        <div id="grid" class="grid"></div>
+      </section>
+    </main>
+
+    <dialog id="viewer" class="viewer">
+      <button id="viewer-close" class="viewer-close" type="button" aria-label="Close">
+        ×
+      </button>
+      <img id="viewer-image" alt="Full resolution wallpaper preview" />
+      <a id="viewer-open" target="_blank" rel="noreferrer noopener">Open original</a>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
